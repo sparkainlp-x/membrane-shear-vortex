@@ -68,6 +68,29 @@ tail persists. Gamma window peaks at gamma=0.75, closes
 by 1.5. External-review corrections logged paired
 before/after in `CHANGELOG_REVIEW.md`.
 
+**v0.4.0: 11/13 preregistered claims PASS** (seed 901;
+robustness seed 1001 also 11/13, same FAILs). Fine
+(Delta, mode) band map at m=5/10/20, modes 2/4/8/16,
+Delta 0.20-1.90. Band skeleton in u=Delta*sqrt(m): onset
+edge u~0.95 shared across modes, pooled mode-4 centres
+cluster at u=[1.11,1.50,2.42,2.91,3.54,4.47,5.85,6.71,
+8.05,8.43] with sqrt(u_k) linear in band index
+(R^2=0.993); high bands shared across modes at fixed m
+(m=10 centre Delta=1.075 modes 4/8/16). Held-out m=7/15:
+prediction hit rate 0.50, recall 0.67 — positions predicted
+where bands exist, but E4 FAILS (m=7 onset u=0.70, extra
+low band; high-u bands absent at m=7). Tail: m=10
+Delta~1.85 band is low/mid-mode (modes 16/24/32/40 stable
+at 1.8), jitter vort(10,1.8)=0.559 fresh seed; E8 FAILS on
+its grid-point reading (band centre 1.85, ampmax<1 at
+exactly 1.80); genuine high-mode bands at m=20 (modes
+32/40 grow at Delta=1.8). Drift with global tracker:
+symmetric at all points (asymmetry <=3%), non-monotone in
+Delta — slowest at the dense island centre (0.64 at
+(5,0.75)), fast at sparse edges (1.57-1.67). dt=0.1 creates
+spurious growth bands (pilot); dt=0.05 vs 0.025 membership
+12/12.
+
 ## Honest limits
 
 Classical phase-oscillator toy. "Solar wind", "filament",
@@ -94,10 +117,16 @@ heliophysics, plasma, or NASA data.
 - `results_v0.3.0.md` / `results_v0.3.0.json` — measured results
 - `CHANGELOG_REVIEW.md` — external-review correction log
 - `validate_v011.py` / `results_v0.1.1_validation.md` — v0.1.1 validation
+- `prereg_v0.4.0.md` — band map + harmonic matching, frozen claims
+- `shear4.py` — lean growth scan, slip rate, spike bands
+- `run_v040.py` — scored run (`run_v040.py [seed] [out.json]`)
+- `test_shear4.py` — 6 tests
+- `results_v0.4.0.md` / `results_v0.4.0.json` — measured results
 
 Run: `~/workspace/.py311/bin/python3.11 run_v010.py` (v0.1.0),
 `~/workspace/.py311/bin/python3.11 run_v020.py` (v0.2.0),
-`~/workspace/.py311/bin/python3.11 run_v030.py` (v0.3.0)
-Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py test_shear3.py test_validate_v011.py -q`
+`~/workspace/.py311/bin/python3.11 run_v030.py` (v0.3.0),
+`~/workspace/.py311/bin/python3.11 run_v040.py` (v0.4.0)
+Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py test_shear3.py test_validate_v011.py test_shear4.py -q`
 
 AGPL-3.0. Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP).
