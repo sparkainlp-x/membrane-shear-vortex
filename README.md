@@ -48,6 +48,26 @@ required inside the island; outside it, noise remains the only
 seed. Controls: m->0 recovers v0.1.0 (6.12 vs 6.25 at eta=0.6);
 dt-halving changes count by 0.3%.
 
+**v0.3.0: 13/14 preregistered claims PASS** (seed 701;
+robustness seed 801 also 14/14; 35/35 tests). Island
+boundary map + resonance test. The whole island slides to
+lower shear as inertia rises: Delta_peak 0.94 (m=3) ->
+0.44 (m=20), both edges falling, width ~0.6-0.7. Peak
+scales as Delta_peak ~ 1.7*sqrt(K/m), fitted on m<=7 and
+predicting held-out m=10/15/20 within 0.065 (c/m and
+constant alternatives 4-5x worse held-out; 0/200 label
+shuffles fit as well). Mechanism: deterministic single-mode
+growth is narrow-band in Delta (mode 4 at m=5 grows at
+only 3 of 26 shear values) and the unstable mode band
+migrates to shorter wavelengths as shear rises — the
+jitter-IC island is the envelope of narrow (Delta, mode)
+resonance bands. D1 FAILS honestly: high-shear tail at
+m=10, Delta=1.8 is 0.503 vs the 0.5 restabilization bar
+(robustness 0.472) — main island restabilizes, large-m
+tail persists. Gamma window peaks at gamma=0.75, closes
+by 1.5. External-review corrections logged paired
+before/after in `CHANGELOG_REVIEW.md`.
+
 ## Honest limits
 
 Classical phase-oscillator toy. "Solar wind", "filament",
@@ -67,9 +87,17 @@ heliophysics, plasma, or NASA data.
 - `run_v020.py` — scored run (`run_v020.py [seed] [out.json]`)
 - `test_shear2.py` — 8 tests
 - `results_v0.2.0.md` / `results_v0.2.0.json` — measured results
+- `prereg_v0.3.0.md` — island map + resonance, frozen claims
+- `shear3.py` — batched grid runner, growth scan, boundary helpers
+- `run_v030.py` — scored run (`run_v030.py [seed] [out.json]`)
+- `test_shear3.py` — 9 tests
+- `results_v0.3.0.md` / `results_v0.3.0.json` — measured results
+- `CHANGELOG_REVIEW.md` — external-review correction log
+- `validate_v011.py` / `results_v0.1.1_validation.md` — v0.1.1 validation
 
 Run: `~/workspace/.py311/bin/python3.11 run_v010.py` (v0.1.0),
-`~/workspace/.py311/bin/python3.11 run_v020.py` (v0.2.0)
-Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py -q`
+`~/workspace/.py311/bin/python3.11 run_v020.py` (v0.2.0),
+`~/workspace/.py311/bin/python3.11 run_v030.py` (v0.3.0)
+Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py test_shear3.py test_validate_v011.py -q`
 
 AGPL-3.0. Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP).
