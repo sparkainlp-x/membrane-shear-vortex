@@ -91,6 +91,27 @@ Delta — slowest at the dense island centre (0.64 at
 spurious growth bands (pilot); dt=0.05 vs 0.025 membership
 12/12.
 
+**v0.5.0: 11/12 preregistered claims PASS** (seed 1101;
+robustness seed 1201 also 11/12). Band-existence map:
+mode-4/8 existence at the 10 frozen v0.4.0 centres
+(|u-u_k|<=0.25, u step 0.1, Delta<=2.8) for m=6,7,8,9,12.
+Existence count is strongly non-monotone in m (m=7: 8/10,
+bands to Delta=2.46 — v0.4.0's coarse grid read m=7 as
+2/10; m=8: 3/10; m=12: 6/10); mode 8 equals mode 4 in
+48/50 cells; 27 extra-band grow points lie outside every
+centre window. What governs existence is tongue
+intersection in (m, gamma, ly) space, not parity, band
+index, or mode: at m=8, gamma counts (k<=7) are
+3/6/3/5/7 for gamma=0.5/0.75/1.0/1.25/1.5 — F6 FAILS,
+the v0.3.0 damping-window reading does not govern
+existence, gamma=1 is a tongue gap; strip width ly=16/24/32
+gives counts 2/3/6 with onset u 1.1/0.9/0.7; modes 3/6/12
+agree with mode 4 in 8-9/10 cells. Held-out neighbour-
+majority predictions: m=11 6/10 (at bar, high-k misses),
+m=14 8/10; low-k (k<=5) predicted 12/12. dt guard 6/6;
+jitter vort tracks existence (7.06 existent vs 1.42
+absent at m=8).
+
 ## Honest limits
 
 Classical phase-oscillator toy. "Solar wind", "filament",
@@ -122,11 +143,18 @@ heliophysics, plasma, or NASA data.
 - `run_v040.py` — scored run (`run_v040.py [seed] [out.json]`)
 - `test_shear4.py` — 6 tests
 - `results_v0.4.0.md` / `results_v0.4.0.json` — measured results
+- `prereg_v0.5.0.md` — band-existence map, frozen claims
+- `shear5.py` — ly-general growth scan, existence extraction
+- `shear5_scan.c` — C twin scanner (speed; equivalence tested)
+- `run_v050.py` — scored run (`run_v050.py [seed] [out.json]`)
+- `test_shear5.py` — 5 tests
+- `results_v0.5.0.md` / `results_v0.5.0.json` — measured results
 
 Run: `~/workspace/.py311/bin/python3.11 run_v010.py` (v0.1.0),
 `~/workspace/.py311/bin/python3.11 run_v020.py` (v0.2.0),
 `~/workspace/.py311/bin/python3.11 run_v030.py` (v0.3.0),
-`~/workspace/.py311/bin/python3.11 run_v040.py` (v0.4.0)
-Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py test_shear3.py test_validate_v011.py test_shear4.py -q`
+`~/workspace/.py311/bin/python3.11 run_v040.py` (v0.4.0),
+`~/workspace/.py311/bin/python3.11 run_v050.py` (v0.5.0)
+Tests: `~/workspace/.py311/bin/python3.11 -m pytest test_shear.py test_shear2.py test_shear3.py test_validate_v011.py test_shear4.py test_shear5.py -q`
 
 AGPL-3.0. Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP).
